@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For My Girl ❤️</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600&family=Poppins:wght@300;500&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+/* BODY & BACKGROUND */
+body{
+background: linear-gradient(135deg,#1e1e2f,#3a0ca3,#7209b7,#f72585);
+background-size:400% 400%;
+animation: gradient 12s ease infinite;
+color:white;
+min-height:100vh;
+overflow-x:hidden;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+@keyframes gradient{
+0%{background-position:0% 50%;}
+50%{background-position:100% 50%;}
+100%{background-position:0% 50%;}
+}
+
+/* PASSWORD SCREEN */
+#password-screen{
+position:fixed;
+width:100%;
+height:100%;
+background:#111;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+z-index:100;
+}
+
+#password-screen h2{
+font-family:'Playfair Display',serif;
+margin-bottom:20px;
+font-size:1.8rem;
+text-align:center;
+}
+
+input{
+padding:12px;
+border:none;
+border-radius:10px;
+width:220px;
+text-align:center;
+font-size:16px;
+}
+
+button{
+margin-top:15px;
+padding:10px 20px;
+border:none;
+border-radius:20px;
+background:#f72585;
+color:white;
+cursor:pointer;
+transition:.3s;
+font-weight:bold;
+}
+
+button:hover{
+transform:scale(1.1);
+}
+
+/* MAIN CONTENT */
+.hidden{
+display:none;
+}
+
+h1{
+font-family:'Playfair Display',serif;
+margin-top:20px;
+font-size:2rem;
+}
+
+#typing-text{
+margin-top:15px;
+font-weight:300;
+opacity:0.9;
+min-height:60px;
+}
+
+/* ICONS */
+.icon-heading{
+margin-top:25px;
+font-size:18px;
+font-style:italic;
+opacity:0.85;
+}
+
+.icon-container{
+margin-top:15px;
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(80px,1fr));
+gap:25px;
+width:85%;
+max-width:500px;
+opacity:0; /* will fade in after typing */
+transition:opacity 1s ease;
+}
+
+.icon{
+height:80px;
+border-radius:20px;
+background:rgba(255,255,255,0.15);
+backdrop-filter:blur(10px);
+display:flex;
+justify-content:center;
+align-items:center;
+font-size:30px;
+cursor:pointer;
+transition:.3s;
+}
+
+.icon:hover{
+transform:scale(1.15);
+background:rgba(255,255,255,0.3);
+}
+
+/* MODAL */
+.modal{
+display:none;
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+background:rgba(0,0,0,0.85);
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+}
+
+.modal img{
+max-width:90%;
+max-height:60%;
+border-radius:15px;
+margin-bottom:20px;
+}
+
+.modal p{
+max-width:500px;
+font-size:16px;
+line-height:1.5;
+}
+
+.close{
+position:absolute;
+top:20px;
+right:20px;
+font-size:25px;
+cursor:pointer;
+}
+
+/* Floating hearts */
+.heart{
+position:fixed;
+bottom:-10px;
+font-size:18px;
+animation:floatUp 5s linear infinite;
+}
+
+@keyframes floatUp{
+0%{transform:translateY(0);opacity:1;}
+100%{transform:translateY(-100vh);opacity:0;}
+}
+
+audio{
+margin-top:25px;
+width:90%;
+max-width:400px;
+border-radius:10px;
+}
+
+footer{
+margin-top:50px;
+font-size:14px;
+opacity:0.8;
+text-align:center;
+padding:0 20px;
+}
+
+.flirty-line{
+margin-top:20px;
+opacity:0.9;
+font-style:italic;
+transition:opacity 1s;
+}
+</style>
+</head>
+
+<body>
+
+<!-- PASSWORD -->
+<div id="password-screen">
+<h2>Enter Our Secret 💌</h2>
+<input type="password" id="password" placeholder="Enter password">
+<button onclick="checkPassword()">Unlock ❤️</button>
+</div>
+
+<!-- MAIN CONTENT -->
+<div id="main-content" class="hidden">
+<h1>Happy Valentine My Love ❤️</h1>
+<div id="typing-text"></div>
+
+<!-- Flirty heading before icons -->
+<div class="icon-heading">Click on the icons to relive our cutest memories 😏❤️</div>
+
+<div class="icon-container" id="icons">
+<div class="icon" onclick="openModal(0)">🏞️</div>  <!-- Dhanmondi Lake -->
+<div class="icon" onclick="openModal(1)">🚗</div>  <!-- Car memory -->
+<div class="icon" onclick="openModal(2)">🎀</div>  <!-- Just cute icon for her, not gamer -->
+<div class="icon" onclick="openModal(3)">👘</div>  <!-- Traditional dress -->
+<div class="icon" onclick="openModal(4)">👟</div>  <!-- Shoes -->
+</div>
+
+<div class="flirty-line" id="flirty-line"></div>
+
+<audio autoplay loop controls>
+<source src="music.mp3" type="audio/mp3">
+</audio>
+
+<footer>Every little thing about you… drives me crazy in the cutest way 😏❤️</footer>
+</div>
+
+<!-- MODAL -->
+<div class="modal" id="modal">
+<span class="close" onclick="closeModal()">✖</span>
+<img id="modal-img">
+<p id="modal-text"></p>
+</div>
+
+<script>
+// PASSWORD
+const correctPassword = "usforever";  // change this
+
+function checkPassword(){
+const input = document.getElementById("password").value;
+if(input === correctPassword){
+document.getElementById("password-screen").style.display="none";
+document.getElementById("main-content").classList.remove("hidden");
+startTypingIntro();
+startFlirtyLoop();
+}else{
+alert("Wrong password 😏 Try again!");
+}
+}
+
+// PICTURES & DESCRIPTION
+const data = [
+{
+src:"pic1.jpeg",
+text:"When we were at Dhanmondi Lake. 😍"
+},
+{
+src:"pic2.jpeg",
+text:"Maybe it was the first time we were inside a car together. 🌸"
+},
+{
+src:"pic3.jpeg",
+text:"My girl 💕 Sometimes clueless, always cute!"
+},
+{
+src:"pic4.jpeg",
+text:"In traditional dresses, you look like pure poetry 😅"
+},
+{
+src:"pic5.jpeg",
+text:"Our shoes picture… you didn’t want to take it, but look at you looking amazing ❤️"
+}
+];
+
+function openModal(i){
+document.getElementById("modal").style.display="flex";
+document.getElementById("modal-img").src=data[i].src;
+document.getElementById("modal-text").innerText=data[i].text;
+}
+
+function closeModal(){
+document.getElementById("modal").style.display="none";
+}
+
+// FLOATING HEARTS
+setInterval(()=>{
+const heart=document.createElement("div");
+heart.classList.add("heart");
+heart.innerHTML="❤️";
+heart.style.left=Math.random()*100+"vw";
+heart.style.fontSize=Math.random()*20+10+"px";
+document.body.appendChild(heart);
+setTimeout(()=>{heart.remove();},5000);
+},500);
+
+// TYPING EFFECT FOR INTRO FLIRTY LINES
+const introLines = [
+"I love the way you smile and do singing 😍",
+"Even your silly questions make me laugh 😏",
+"Your looks? Absolutely adorable 🥰",
+"I’m in love with your little quirks 💕",
+"You make every day feel magical with your various types of skills 🌟"
+];
+
+function startTypingIntro(){
+const typingText = document.getElementById("typing-text");
+let lineIndex = 0;
+let charIndex = 0;
+
+function typeLine(){
+if(lineIndex >= introLines.length){
+document.getElementById("icons").style.opacity = 1;
+document.getElementById("flirty-line").innerText = "Can’t wait to make more memories with you 💖";
+return;
+}
+let line = introLines[lineIndex];
+if(charIndex < line.length){
+typingText.innerHTML += line.charAt(charIndex);
+charIndex++;
+setTimeout(typeLine, 60);
+}else{
+typingText.innerHTML += "<br>";
+lineIndex++;
+charIndex = 0;
+setTimeout(typeLine, 600);
+}
+}
+
+typeLine();
+}
+
+// LOOPING FLIRTY LINES AFTER ICONS ARE VISIBLE
+const loopLines = [
+"Thinking of you makes me smile 😍",
+"Even your little quirks are perfect 😏",
+"Every glance from you is magical ✨",
+"You’re my favorite distraction 💕",
+"Can’t stop thinking about your singing ❤️"
+];
+
+function startFlirtyLoop(){
+const flirtyLineEl = document.getElementById("flirty-line");
+let i = 0;
+setInterval(()=>{
+flirtyLineEl.style.opacity = 0;
+setTimeout(()=>{
+flirtyLineEl.innerText = loopLines[i];
+flirtyLineEl.style.opacity = 0.9;
+i = (i+1) % loopLines.length;
+}, 500);
+}, 4000);
+}
+</script>
+
+</body>
+</html>
